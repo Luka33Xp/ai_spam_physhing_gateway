@@ -1,0 +1,14 @@
+# Python environment
+venv/
+__pycache__/
+*.pyc
+
+# Large Model Weights (Partner will generate these)
+*.safetensors
+*.bin
+pcyber_trained_model/
+pcyber_results/
+
+# System files
+.DS_Store
+.env
