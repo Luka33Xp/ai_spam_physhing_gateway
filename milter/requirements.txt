@@ -1,0 +1,5 @@
+# Milter gateway (runs on the Postfix VM)
+# The `Milter` module comes from pymilter, which needs libmilter
+# (on Ubuntu: sudo apt install libmilter-dev, or the python3-milter package).
+pymilter
+requests

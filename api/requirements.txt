@@ -1,0 +1,7 @@
+# Inference API (FastAPI service deployed on Fly.io)
+fastapi
+uvicorn
+pydantic
+torch
+torch_geometric
+transformers

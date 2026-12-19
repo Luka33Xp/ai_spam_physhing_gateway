@@ -1,0 +1,8 @@
+# /etc/postfix/main.cf - milter integration
+smtpd_milters = unix:/var/spool/postfix/var/run/pcybermilter.sock
+non_smtpd_milters = $smtpd_milters
+
+# Fail-open policy: if the filter is unreachable or times out, accept the mail.
+milter_default_action = accept
+milter_connect_timeout = 10s
+milter_data_timeout = 10s

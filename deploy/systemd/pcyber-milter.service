@@ -1,0 +1,16 @@
+# /etc/systemd/system/pcyber-milter.service
+[Unit]
+Description=PCyber inference milter
+After=network-online.target postfix.service
+
+[Service]
+# Contains PCYBER_API_KEY=... (mode 0600). See milter.env.example.
+EnvironmentFile=/etc/pcyber/milter.env
+ExecStart=/usr/bin/python3 /opt/pcyber/pcyber_milter.py
+User=pcyber
+Group=postfix
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

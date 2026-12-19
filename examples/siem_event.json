@@ -1,0 +1,16 @@
+{
+    "timestamp": "2026-05-20T09:14:07Z",
+    "transaction_id": 4172,
+    "sender_ip": "203.0.113.55",
+    "analysis_sender_ip": "203.0.113.55",
+    "test_override_used": false,
+    "subject": "Urgent: verify your account",
+    "recipients": ["user@example.com"],
+    "ai_classification": "Phishing-No Spam",
+    "clean_probability": 0.12,
+    "spam_score": 0.31,
+    "phish_score": 99.85,
+    "structural_threat": true,
+    "gnn_reason": "Subnet proximity tracking to regional 203.0.113.0/24 block.",
+    "threat_details": "Deceptive credential-seeking language detected."
+}

@@ -1,14 +1,32 @@
-# Python environment
-venv/
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
 
-# Large Model Weights (Partner will generate these)
-*.safetensors
-*.bin
-pcyber_trained_model/
-pcyber_results/
-
-# System files
-.DS_Store
+# Secrets and local configuration
 .env
+*.env
+!*.env.example
+milter.env
+
+# Model weights (too large for git, publish separately)
+api/pcyber_trained_model/
+pcyber_trained_model/
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# Runtime data
+*.log
+*.eml
+strike_tracker.json
+quarantine/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store

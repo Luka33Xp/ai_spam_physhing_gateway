@@ -1,0 +1,24 @@
+PCYBER AUTOMATED SECURITY ADVISORY
+
+An inbound email addressed to your mailbox was intercepted and rejected.
+
+SECURITY DECISION MATRIX
+------------------------------------------------------------
+Classification        : Phishing-No Spam
+Real sender IP        : 203.0.113.55
+Analysis sender IP    : 203.0.113.55
+Original subject      : Urgent: verify your account
+Target recipients     : user@example.com
+Explanation           : The semantic model detected deceptive,
+                        credential-seeking language.
+------------------------------------------------------------
+
+COGNITIVE CLASSIFICATION SIGNALS
+Clean probability     : 0.0012
+Spam confirmed margin : 0.0031
+Phishing probability  : 0.9985
+Structural threat     : True
+Neighborhood Context  : Subnet proximity to a flagged /24 block.
+
+The original message was prevented from reaching your mailbox and
+stored in quarantine for administrative review.

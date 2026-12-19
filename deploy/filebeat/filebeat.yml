@@ -1,0 +1,7 @@
+# /etc/filebeat/filebeat.yml
+filebeat.inputs:
+  - type: log
+
+# TODO: the rest of this file is not preserved. It needs at least the input
+# path (/var/log/pcyber_siem.log) and the Logstash output over the tailnet
+# (port 5044 on the SOC VM).
