@@ -1,4 +1,4 @@
-# PCyber: Hybrid AI Email Security Gateway
+# PCyber: AI Spam and Phishing Gateway for Postfix
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-inference%20API-009688?logo=fastapi&logoColor=white)
@@ -8,14 +8,21 @@
 ![Fly.io](https://img.shields.io/badge/Deployed%20on-Fly.io-7B3BE2)
 ![License](https://img.shields.io/badge/license-not%20chosen%20yet-lightgrey)
 
-An AI perimeter defence for a Linux Postfix mail server. Every inbound message is
-checked by two models before it reaches a mailbox: a fine-tuned **BERT** model that
-reads what the message is trying to do, and a **Graph Neural Network** that looks at
-where it came from. Their verdicts are combined by explicit rules, enforced live in the
+**A spam and phishing filter that plugs into a Postfix mail server and blocks bad email
+before it reaches anyone's inbox.**
+
+Every inbound message is checked by two models before it is delivered: a fine-tuned
+**BERT** model that reads what the message is trying to do, and a **Graph Neural
+Network** that looks at where it came from. Their verdicts are combined by explicit rules, enforced live in the
 SMTP transaction, explained to the recipient, and streamed into an Elastic SIEM.
 
 This is our final-year project (PFE, 2026) for the computer science degree at the
 Faculté des Sciences Aïn Chock, Université Hassan II de Casablanca.
+
+**Contents:** [Why](#why) · [Results](#results) · [Features](#features) ·
+[How it works](#how-it-works) · [Tech stack](#tech-stack) ·
+[Project structure](#project-structure) · [Setup](#setup) · [Usage](#usage) ·
+[Known limitations](#known-limitations) · [TODO](#todo) · [Authors](#authors)
 
 ## Why
 
@@ -144,7 +151,8 @@ The lab ran on three VMs on one host: a Thunderbird client VM, a mail gateway VM
 The API expects the trained weights next to it. They are not in this repository.
 
 ```bash
-cd api
+git clone https://github.com/Luka33Xp/ai-spam-phishing-gateway.git
+cd ai-spam-phishing-gateway/api
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
@@ -154,6 +162,8 @@ python ai_engine.py          # serves on 0.0.0.0:8080
 ```
 
 ### 2. Milter on the Postfix host
+
+Run these from the repository root:
 
 ```bash
 sudo apt install postfix libmilter-dev
@@ -229,7 +239,7 @@ sender IP from the allowed list (`ENABLE_TEST_IP_OVERRIDE` in the milter).
 
 ## TODO
 
-This code was rebuilt from what we had on hand, so a few pieces are missing:
+A few pieces are not in this repository yet:
 
 - [ ] Publish the fine-tuned BERT weights (`pcyber_trained_model/`) and `gnn_model.pt`
       separately, for example as a release asset or on Hugging Face.
